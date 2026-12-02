@@ -2,13 +2,21 @@
 
 Supplementary laboratories for *The System Design for Agentic AI Handbook*, Definitive Mastery edition. This tree is a sibling of [`designlab/`](../designlab/). The packages there follow the longer companion's chapter numbers. The chapters in the table below are the Definitive Mastery numbering.
 
-Run every command from this directory. Python 3.11 or later. The four packages import one another as top-level modules (`planning` imports `foundations`, and so on), so this directory has to be on `PYTHONPATH`.
+Run every command from this directory. Python 3.11 or later. The packages import one another as top-level modules (`planning` imports `foundations`, and so on), so this directory has to be on `PYTHONPATH`.
 
 | Folder | Chapter | What it holds |
 |---|---|---|
 | [`foundations/`](foundations/) | 5 | Isolation anomalies, quorum staleness, fencing tokens, logical clocks, and DAG scheduling |
 | [`planning/`](planning/) | 11 | Planners for the Lakeshore rebooking lab: search, HTN, CSP, MDP, MCTS, validation, and reasoning budgets |
 | [`verification/`](verification/) | 24 | The Lakeshore refund checker: an explicit-state model, contracts, property tests, monitors, and TLA+ specs |
+| [`learning/`](learning/) | 13 | Failure clustering, skill mining, off-policy evaluation, the winner's curse in prompt selection, forgetting and replay, and a promotion gate |
+| [`multiagent/`](multiagent/) | 18 | Actors against shared state, contract-net allocation, signed-card version negotiation, correlated voting, herding, and team attribution |
+| [`integration/`](integration/) | 20 | Schema compatibility and data contracts, outbox and inbox, change data capture, ERP and mainframe adapters, token exchange, process mining, registry, shadow migration, and change management |
+| [`transactions/`](transactions/) | 6 | Exhaustive two-phase commit check, event sourcing with optimistic concurrency, CQRS read-model staleness, snapshots and upcasting |
+| [`interaction/`](interaction/) | 16 | Reviewer staffing with Erlang C, progressive delegation, an automation-bias review model with stated parameters, and ETA quantiles |
+| [`realtime/`](realtime/) | 16 | Voice activity detection and endpointing, voice latency budgets, accessibility-tree grounding, edge memory arithmetic, sensor hysteresis, and a safety shield |
+| [`assurance/`](assurance/) | 23 | Component versus system evaluation with harness ablations, structural tool-call scoring, differential and metamorphic tests, sequential and Bayesian tests, rare events, and Pareto selection |
+| [`casestudies/`](casestudies/) | 29 | Case studies 9 and 12: false discovery control, provenance, an exhaustive escrow state-machine check, Sybil-resistant reputation, and estimates |
 | [`deploy/`](deploy/) | 26 | Admission checks on Kubernetes manifests, canary and SPRT arithmetic, multi-region arithmetic, and illustrative Terraform |
 
 ## Tests
@@ -20,6 +28,14 @@ python3 -m unittest -v foundations.test_foundations
 python3 -m unittest -v planning.test_planning
 python3 -m unittest -v verification.test_verification
 python3 -m unittest -v deploy.test_deploy
+python3 -m unittest -v integration.test_integration
+python3 -m unittest -v transactions.test_transactions
+python3 -m unittest -v interaction.test_interaction
+python3 -m unittest -v realtime.test_realtime
+python3 -m unittest -v learning.test_learning
+python3 -m unittest -v multiagent.test_multiagent
+python3 -m unittest -v assurance.test_assurance
+python3 -m unittest -v casestudies.test_casestudies
 ```
 
 One process can load all four modules:
