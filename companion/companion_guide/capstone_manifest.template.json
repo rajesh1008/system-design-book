@@ -1,0 +1,11 @@
+{
+  "status": "not_integrated_or_deployed",
+  "case_id": null,
+  "effect_identity": null,
+  "source_generation": null,
+  "release_digest": null,
+  "service_principals": [],
+  "budget_reservation": null,
+  "supplier_receipt": null,
+  "note": "Populate only from an actual configuration and an actual result. A list of passing packages is not evidence that their contracts compose."
+}
