@@ -16,7 +16,8 @@ Run every command from this directory. Python 3.11 or later. The packages import
 | [`interaction/`](interaction/) | 16 | Reviewer staffing with Erlang C, progressive delegation, an automation-bias review model with stated parameters, and ETA quantiles |
 | [`realtime/`](realtime/) | 16 | Voice activity detection and endpointing, voice latency budgets, accessibility-tree grounding, edge memory arithmetic, sensor hysteresis, and a safety shield |
 | [`assurance/`](assurance/) | 23 | Component versus system evaluation with harness ablations, structural tool-call scoring, differential and metamorphic tests, sequential and Bayesian tests, rare events, and Pareto selection |
-| [`casestudies/`](casestudies/) | 29 | Case studies 9 and 12: false discovery control, provenance, an exhaustive escrow state-machine check, Sybil-resistant reputation, and estimates |
+| [`casestudies/`](casestudies/) | 28, 29, 30 | Case studies 2, 7, 9, 10, 12, 13, 14 and 15: memory deletion and context selection, admission control at scale, SOC triage and injection, credit fairness and adverse-action letters, sovereign cost and supply chain, false discovery control, escrow and reputation, gated self-improvement |
+| [`capstone/`](capstone/) | 30 | Capstone steps 5, 7, 14, 18, 19 and 20: validator-gated planning in the loop, leases with idempotency and fencing, the approval service, generated Kubernetes manifests, regional failover, and the improvement pipeline |
 | [`deploy/`](deploy/) | 26 | Admission checks on Kubernetes manifests, canary and SPRT arithmetic, multi-region arithmetic, and illustrative Terraform |
 
 ## Tests
@@ -35,7 +36,8 @@ python3 -m unittest -v realtime.test_realtime
 python3 -m unittest -v learning.test_learning
 python3 -m unittest -v multiagent.test_multiagent
 python3 -m unittest -v assurance.test_assurance
-python3 -m unittest -v casestudies.test_casestudies
+python3 -m unittest -v casestudies.test_casestudies casestudies.test_casestudies2 casestudies.test_casestudies3 casestudies.test_casestudies4
+python3 -m unittest -v capstone.test_capstone
 ```
 
 One process can load all four modules:
