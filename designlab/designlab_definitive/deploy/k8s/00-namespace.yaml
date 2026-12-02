@@ -1,0 +1,30 @@
+# Hypothetical Lakeshore agent platform, refund path. Teaching manifests, not a production deployment.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: refunds
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: refunds-quota, namespace: refunds}
+spec:
+  hard: {requests.cpu: "16", requests.memory: 32Gi, limits.cpu: "32", limits.memory: 64Gi, pods: "60"}
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata: {name: effect-path}
+value: 100000
+globalDefault: false
+description: Gateway and workers that move money; preempt batch evaluation, never the reverse.
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: tool-gateway, namespace: refunds}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: refund-worker, namespace: refunds}
+automountServiceAccountToken: false

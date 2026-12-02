@@ -1,0 +1,62 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 101 and seed 7172496441835689753 with 1 worker on 8 cores with 4002MB heap and 64MB offheap memory [pid: 785190] (Linux 6.12.113+ amd64, Eclipse Adoptium 21.0.13 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /workspace/book/system-design-definitive-mastery/companion/designlab_definitive/verification/tla/LockOrder.tla
+Parsing file /tmp/tlc-17906998798694332640/Naturals.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-17906998798694332640/_TLCTrace.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-17906998798694332640/TLC.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-17906998798694332640/TLCExt.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-17906998798694332640/Sequences.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-17906998798694332640/FiniteSets.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-17906998798694332640/Integers.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module LockOrder
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module LockOrder
+Starting... (2026-12-01 12:53:37)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 12:53:38.
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ holder = [case |-> "none", ledger |-> "none"]
+/\ first = [w1 |-> "case", w2 |-> "case"]
+/\ second = [w1 |-> "ledger", w2 |-> "ledger"]
+/\ pc = [w1 |-> "Order", w2 |-> "Order"]
+
+State 2: <Order("w1") line 35, col 16 to line 42, col 34 of module LockOrder>
+/\ holder = [case |-> "none", ledger |-> "none"]
+/\ first = [w1 |-> "case", w2 |-> "case"]
+/\ second = [w1 |-> "ledger", w2 |-> "ledger"]
+/\ pc = [w1 |-> "TakeFirst", w2 |-> "Order"]
+
+State 3: <TakeFirst("w1") line 44, col 20 to line 48, col 51 of module LockOrder>
+/\ holder = [case |-> "w1", ledger |-> "none"]
+/\ first = [w1 |-> "case", w2 |-> "case"]
+/\ second = [w1 |-> "ledger", w2 |-> "ledger"]
+/\ pc = [w1 |-> "TakeSecond", w2 |-> "Order"]
+
+State 4: <Order("w2") line 35, col 16 to line 42, col 34 of module LockOrder>
+/\ holder = [case |-> "w1", ledger |-> "none"]
+/\ first = [w1 |-> "case", w2 |-> "ledger"]
+/\ second = [w1 |-> "ledger", w2 |-> "case"]
+/\ pc = [w1 |-> "TakeSecond", w2 |-> "TakeFirst"]
+
+State 5: <TakeFirst("w2") line 44, col 20 to line 48, col 51 of module LockOrder>
+/\ holder = [case |-> "w1", ledger |-> "w2"]
+/\ first = [w1 |-> "case", w2 |-> "ledger"]
+/\ second = [w1 |-> "ledger", w2 |-> "case"]
+/\ pc = [w1 |-> "TakeSecond", w2 |-> "TakeSecond"]
+
+23 states generated, 16 distinct states found, 3 states left on queue.
+The depth of the complete state graph search is 6.
+Finished in 00s at (2026-12-01 12:53:38)
+Trace exploration spec path: ./LockOrder_TTrace_1796129617.tla

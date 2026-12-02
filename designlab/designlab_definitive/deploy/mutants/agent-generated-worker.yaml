@@ -1,0 +1,27 @@
+# A plausible manifest produced by a coding agent asked to "add a second worker pool".
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: refund-worker-eu, namespace: refunds-eu}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: refund-worker-eu, namespace: refunds-eu}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: refund-worker-eu}}
+  template:
+    metadata: {labels: {app: refund-worker-eu, tier: effect-path}}
+    spec:
+      serviceAccountName: refund-worker-eu
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: worker
+          image: registry.example.internal/lakeshore/refund-worker:latest
+          resources: {requests: {cpu: 250m, memory: 256Mi}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: refund-worker-eu, namespace: refunds-eu}
+spec:
+  minAvailable: 2
+  selector: {matchLabels: {app: refund-worker-eu}}

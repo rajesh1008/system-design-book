@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: refund-worker, namespace: refunds, labels: {app: refund-worker}}
+spec:
+  replicas: 4
+  revisionHistoryLimit: 5
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 1, maxSurge: 1}}
+  selector: {matchLabels: {app: refund-worker}}
+  template:
+    metadata: {labels: {app: refund-worker, tier: effect-path}}
+    spec:
+      serviceAccountName: refund-worker
+      priorityClassName: effect-path
+      # Long enough to finish one provider call and write the ledger; the broker redelivers anything unacknowledged.
+      terminationGracePeriodSeconds: 120
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: worker
+          image: registry.example.internal/lakeshore/refund-worker@sha256:9a8b7c6d5e4f30211f0e9d8c7b6a5948372615049f8e7d6c5b4a39281706f5e4
+          env:
+            - {name: GATEWAY_URL, value: "https://tool-gateway.refunds.svc"}
+            - {name: RECONCILE_BEFORE_DECIDE, value: "true"}
+            - {name: MAX_ATTEMPTS, value: "5"}
+          resources: {requests: {cpu: 250m, memory: 256Mi}, limits: {cpu: "1", memory: 512Mi}}
+          readinessProbe: {exec: {command: ["/bin/healthcheck", "--ready"]}, periodSeconds: 10}
+          livenessProbe: {exec: {command: ["/bin/healthcheck", "--live"]}, periodSeconds: 20, failureThreshold: 6}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: refund-worker, namespace: refunds}
+spec:
+  maxUnavailable: 1
+  selector: {matchLabels: {app: refund-worker}}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: ledger-reconciliation, namespace: refunds}
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 120
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 240
+      template:
+        metadata: {labels: {app: ledger-reconciliation}}
+        spec:
+          restartPolicy: Never
+          serviceAccountName: refund-worker
+          securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+          containers:
+            - name: reconcile
+              image: registry.example.internal/lakeshore/reconciler@sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0
+              args: ["--compare=provider-statement,effect-ledger", "--open-incident-on-mismatch"]
+              resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 256Mi}}
+              securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
