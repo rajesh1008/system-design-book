@@ -1,0 +1,581 @@
+{
+  "pinned_commit": "f33c6a3a5aeed2dd7386723a72a3423a3b403a5b",
+  "source_units": [
+    {
+      "unit": "01",
+      "path": "designlab/designlab/ch01/run.sh",
+      "sha256": "450fac3e9b8029074f479447822e10b7c889c03994815fa6f16387c260d6a1bd",
+      "bytes": 474
+    },
+    {
+      "unit": "02",
+      "path": "designlab/designlab/ch02/run.sh",
+      "sha256": "2485067bd0f0b6850a63d2377f89273715f93f62ba3c7dfddd106318ae11e835",
+      "bytes": 444
+    },
+    {
+      "unit": "03",
+      "path": "designlab/designlab/ch03/run.sh",
+      "sha256": "93ef204549dd57f5e5d31160fdaf8c05e5b8ace0f3447ada5a7d8781f9e17fcf",
+      "bytes": 431
+    },
+    {
+      "unit": "04",
+      "path": "designlab/designlab/ch04/run.sh",
+      "sha256": "8c610aa7cbcb7bb37ed4c323868e0b6b5d37ffcdbc60a47ffa1d515942c93d71",
+      "bytes": 754
+    },
+    {
+      "unit": "05",
+      "path": "designlab/designlab/ch05/run.sh",
+      "sha256": "372c562c146bd4eb478bc2269e65b8650fbde0446a0a43f23f5069a9dba65cc0",
+      "bytes": 450
+    },
+    {
+      "unit": "06",
+      "path": "designlab/designlab/ch06/run.sh",
+      "sha256": "081d1325f77ffd2363ee5a2f5f58724c1e4fe123d16e096cb0a66ef03c986d79",
+      "bytes": 534
+    },
+    {
+      "unit": "07",
+      "path": "designlab/designlab/ch07/run.sh",
+      "sha256": "1d086de584fd47eb42d8b46afb1f78d693075420fd4b61ffdbee80e7033e7e67",
+      "bytes": 530
+    },
+    {
+      "unit": "08",
+      "path": "designlab/designlab/ch08/run.sh",
+      "sha256": "49f144abbc2e6a9f34d97e7826bcac74a2660eb982e29780af03123c7867a673",
+      "bytes": 532
+    },
+    {
+      "unit": "09",
+      "path": "designlab/designlab/ch09/run.sh",
+      "sha256": "a180b5d00c95ad7e7a3efbd11c0816ca05ff42e412ce4985a8b0586fd6274cc4",
+      "bytes": 601
+    },
+    {
+      "unit": "10",
+      "path": "designlab/designlab/ch10/run.sh",
+      "sha256": "0a71fd067e34e99268f651ab66afdf76db0d05fe9d8166a85396bec3ae957c94",
+      "bytes": 837
+    },
+    {
+      "unit": "11",
+      "path": "designlab/designlab/ch11/run.sh",
+      "sha256": "11ab66cb4e5b309d1ad5cfa2f2ecfe66b41c0d60eb41bb08939555e3f3474aa1",
+      "bytes": 798
+    },
+    {
+      "unit": "12",
+      "path": "designlab/designlab/ch12/run.sh",
+      "sha256": "930b159d55f07b2e1e4afde256c3b1568165613a9ce47ecc16f2fee5ed62c379",
+      "bytes": 889
+    },
+    {
+      "unit": "13",
+      "path": "designlab/designlab/ch13/run.sh",
+      "sha256": "fe0e80f40ceac091d071bd8b67a3c8466b1ac1e0246706ddf7dbaae6ce153f59",
+      "bytes": 851
+    },
+    {
+      "unit": "14",
+      "path": "designlab/designlab/ch14/run.sh",
+      "sha256": "2f18354aeb7c9ce132ba2c76d85c3240aeaef1ae770dade2ea1ecc8b0033db44",
+      "bytes": 967
+    },
+    {
+      "unit": "15",
+      "path": "designlab/designlab/ch15/run.sh",
+      "sha256": "8cd3194e0d4f2fc9619734a91c102c4b40e261dc2755484c0568fd54bf9aceec",
+      "bytes": 934
+    },
+    {
+      "unit": "16",
+      "path": "designlab/designlab/ch16/run.sh",
+      "sha256": "ed6c7742950b84ad3af35207923dcf01c9ceae69e524ddd13e7c987f0660cbbf",
+      "bytes": 1083
+    },
+    {
+      "unit": "17",
+      "path": "designlab/designlab/ch17/run.sh",
+      "sha256": "e5100cc3b66914266b32dbde86bcf5333ac6d7eeba8fed33b8a98069ed83069c",
+      "bytes": 811
+    },
+    {
+      "unit": "18",
+      "path": "designlab/designlab/ch18/run.sh",
+      "sha256": "7db35de59fb3eacaadb4fce42ad7043c52f82ec269b07a1df6ce65316e2921b8",
+      "bytes": 737
+    },
+    {
+      "unit": "19",
+      "path": "designlab/designlab/ch19/run.sh",
+      "sha256": "987ee7f48321021ca3ef3fa8bcaf51986829ebbf31875a92496c77c16593d53c",
+      "bytes": 1394
+    },
+    {
+      "unit": "20",
+      "path": "designlab/designlab/ch20/run.sh",
+      "sha256": "81e6430f0cff066daa7c78e91f76fe9944c7efdf9eb865d605ae0737bbb3a0cc",
+      "bytes": 891
+    },
+    {
+      "unit": "21",
+      "path": "designlab/designlab/ch21/run.sh",
+      "sha256": "dee00619d0b060b4f39352cc5d5122587074637a5f6179e6d8be419cb46e2007",
+      "bytes": 1122
+    },
+    {
+      "unit": "22",
+      "path": "designlab/designlab/ch22/run.sh",
+      "sha256": "3ffdbcaffc96f232895eaa0d6cff6acb09224847833d89c4fd71debeae704524",
+      "bytes": 426
+    },
+    {
+      "unit": "23",
+      "path": "designlab/designlab/ch23/run.sh",
+      "sha256": "82eebe308d3fb11fd7621322b29afdbd725d25c5b8b2dbb96fd834b807706a27",
+      "bytes": 1747
+    },
+    {
+      "unit": "24",
+      "path": "designlab/designlab/ch24/run.sh",
+      "sha256": "75cd409351d6546b61fa85b255d2f9f9c91c0419fd2a10f023287157152fb1b5",
+      "bytes": 901
+    },
+    {
+      "unit": "25",
+      "path": "designlab/designlab/ch25/run.sh",
+      "sha256": "c54d3919bcad0b4db3595efc1c45b1e7713e7e9d8a919c0e0ef37b36e067879a",
+      "bytes": 1453
+    },
+    {
+      "unit": "26",
+      "path": "designlab/designlab/ch26/run.sh",
+      "sha256": "d1a58e6bf6e1280a466b1b4dcb93525645fe2c9966a9e9b82201b58582ee99d5",
+      "bytes": 447
+    },
+    {
+      "unit": "27",
+      "path": "designlab/designlab/ch27/run.sh",
+      "sha256": "661df86031f2e1f6aac0d57a05792f0f882ff78427d412fcdd14b174cb7f5835",
+      "bytes": 1100
+    },
+    {
+      "unit": "28",
+      "path": "designlab/designlab/ch28/run.sh",
+      "sha256": "a7f9361e5be66888a6b54d76f3d0da24d8b35a49e6054a0199e2c072f285181a",
+      "bytes": 655
+    },
+    {
+      "unit": "29",
+      "path": "designlab/designlab/ch29/run.sh",
+      "sha256": "ea1c120704a6e23abf8e6a0c9e26bf4b51a8b073c1a82c4b59b422fc34471e5b",
+      "bytes": 1053
+    },
+    {
+      "unit": "30",
+      "path": "designlab/designlab/ch30/run.sh",
+      "sha256": "0fb4752930bf8daa42351185e4dff5bc50faed788ffdd6017f0d32cefcb63c1a",
+      "bytes": 894
+    },
+    {
+      "unit": "31",
+      "path": "designlab/designlab/ch31/run.sh",
+      "sha256": "60b7c5352e5a2642cf5aa91edb9de2e157fdd851372e4359b77f2703b6e45e7b",
+      "bytes": 977
+    },
+    {
+      "unit": "32",
+      "path": "designlab/designlab/ch32/run.sh",
+      "sha256": "521b99ca660dff60e58421715a7f8d6f073a69fff6940f80262dd7ce6ce1b451",
+      "bytes": 1120
+    },
+    {
+      "unit": "33",
+      "path": "designlab/designlab/ch33/run.sh",
+      "sha256": "db2a27ae3d8b42f3108ccb4bbc11ad70cf3047fef7486993ae4f48a852421d97",
+      "bytes": 1025
+    },
+    {
+      "unit": "34",
+      "path": "designlab/designlab/ch34/run.sh",
+      "sha256": "b85e4584b6bac1bb6ab80d1e4fdd7657678c0561c20dad5eb109bec79dda47a0",
+      "bytes": 574
+    },
+    {
+      "unit": "35",
+      "path": "designlab/designlab/ch35/run.sh",
+      "sha256": "53ed23715bb9bfcf951cfb72e1a2104127839f8b7466d7922f1e4aad011b474a",
+      "bytes": 1188
+    },
+    {
+      "unit": "36",
+      "path": "designlab/designlab/ch36/run.sh",
+      "sha256": "e5d95f46969496c6b719d4082e632fb488b35425f669f5d61edb65d599be610d",
+      "bytes": 1577
+    },
+    {
+      "unit": "37",
+      "path": "designlab/designlab/ch37/run.sh",
+      "sha256": "e15e26e7e6e3a6f05388bff8e6d5a74e889a43d159b58e4cece2f91a8e341a9f",
+      "bytes": 1389
+    },
+    {
+      "unit": "38",
+      "path": "designlab/designlab/ch38/run.sh",
+      "sha256": "744dca5dd98e1daaf540db8d213749f448324bef428e5d7453e3dbc80cd9d4e5",
+      "bytes": 972
+    },
+    {
+      "unit": "39",
+      "path": "designlab/designlab/ch39/run.sh",
+      "sha256": "ef10d59f7183294e111f0dc8cbfc809d63634d2d96520ee36893b59edcbcdedc",
+      "bytes": 835
+    },
+    {
+      "unit": "40",
+      "path": "designlab/designlab/ch40/run.sh",
+      "sha256": "27b8a4c6b3c72e7f4dc5d3cb03dddc2592e25f146648b09ba380d80ea63314ca",
+      "bytes": 1033
+    },
+    {
+      "unit": "41",
+      "path": "designlab/designlab/ch41/run.sh",
+      "sha256": "2e8cbb6587a89757b93c65b3fe34a9fa99c478522aea9c10d34bcb0ace35c353",
+      "bytes": 1022
+    },
+    {
+      "unit": "42",
+      "path": "designlab/designlab/ch42/run.sh",
+      "sha256": "e4ecf6081f24c73371e6c3bef1b6610bdfd4dd1996bf6c64b73fa2980394ad4b",
+      "bytes": 900
+    },
+    {
+      "unit": "43",
+      "path": "designlab/designlab/ch43/run.sh",
+      "sha256": "7e29d802bd99371d0c7e224050519f42f207bef45a9e1edabd0d5fc491f64ba5",
+      "bytes": 1277
+    },
+    {
+      "unit": "44",
+      "path": "designlab/designlab/ch44/run.sh",
+      "sha256": "dd944f3428737fec79213ab29bfc2a8935ec791e01b86a94de644613c98ad253",
+      "bytes": 1379
+    },
+    {
+      "unit": "45",
+      "path": "designlab/designlab/ch45/run.sh",
+      "sha256": "99bfe31c6a355f41bb4fe8f28c709eee7e86d82ef9d9b8aa005b08d1223c4121",
+      "bytes": 1211
+    },
+    {
+      "unit": "46",
+      "path": "designlab/designlab/ch46/run.sh",
+      "sha256": "c5012734068e06e8403daad39298a55e4a93398071a8bd74a6d8d30fc75e61a2",
+      "bytes": 1647
+    },
+    {
+      "unit": "47",
+      "path": "designlab/designlab/ch47/run.sh",
+      "sha256": "d4d974ca5f19341eb30d7228d0f1b9c3a881ebd9ec2db17819cc690386785b22",
+      "bytes": 904
+    },
+    {
+      "unit": "48",
+      "path": "designlab/designlab/ch48/run.sh",
+      "sha256": "c3084fa58dc68921e3bc284a5cc8b69d2e7d559167535af8a9f142b7665d8c3c",
+      "bytes": 954
+    }
+  ],
+  "reader_chapters": [
+    {
+      "reader": 1,
+      "title": "From Demonstrations to Accountable Effects",
+      "legacy": [
+        "01",
+        "02"
+      ],
+      "package": null
+    },
+    {
+      "reader": 2,
+      "title": "Selecting Platforms, Frameworks and Runtimes",
+      "legacy": [
+        "03"
+      ],
+      "package": null
+    },
+    {
+      "reader": 3,
+      "title": "Measurement, Requirements and the Design Method",
+      "legacy": [
+        "04",
+        "05"
+      ],
+      "package": null
+    },
+    {
+      "reader": 4,
+      "title": "The Reference Architecture and Its Plane Contracts",
+      "legacy": [
+        "06"
+      ],
+      "package": null
+    },
+    {
+      "reader": 5,
+      "title": "State, Idempotency and Effects",
+      "legacy": [
+        "07"
+      ],
+      "package": "effect_recovery"
+    },
+    {
+      "reader": 6,
+      "title": "Asynchronous and Durable Execution",
+      "legacy": [
+        "08",
+        "09"
+      ],
+      "package": null
+    },
+    {
+      "reader": 7,
+      "title": "Capacity and Latency Budgets",
+      "legacy": [
+        "10"
+      ],
+      "package": "load_scheduler"
+    },
+    {
+      "reader": 8,
+      "title": "Isolation, Failure and Recovery",
+      "legacy": [
+        "11",
+        "12"
+      ],
+      "package": "recovery_races"
+    },
+    {
+      "reader": 9,
+      "title": "The Model as an Engineering Component",
+      "legacy": [
+        "13"
+      ],
+      "package": null
+    },
+    {
+      "reader": 10,
+      "title": "Inference Serving and Model Portfolios",
+      "legacy": [
+        "14",
+        "15"
+      ],
+      "package": null
+    },
+    {
+      "reader": 11,
+      "title": "Structured Output and Tool Contracts",
+      "legacy": [
+        "16"
+      ],
+      "package": null
+    },
+    {
+      "reader": 12,
+      "title": "Model Adaptation and Token Economics",
+      "legacy": [
+        "17",
+        "18"
+      ],
+      "package": "load_scheduler"
+    },
+    {
+      "reader": 13,
+      "title": "Retrieval and the Knowledge Plane",
+      "legacy": [
+        "19",
+        "20"
+      ],
+      "package": "retrieval_lab"
+    },
+    {
+      "reader": 14,
+      "title": "Context and Governed Memory",
+      "legacy": [
+        "21",
+        "22"
+      ],
+      "package": null
+    },
+    {
+      "reader": 15,
+      "title": "Multimodal Inputs and Knowledge Operations",
+      "legacy": [
+        "23",
+        "24"
+      ],
+      "package": "knowledge_lifecycle"
+    },
+    {
+      "reader": 16,
+      "title": "Planning, Reasoning and Decision Intelligence",
+      "legacy": [
+        "25",
+        "27"
+      ],
+      "package": "planner_comparison"
+    },
+    {
+      "reader": 17,
+      "title": "Agent Loops, Tools, Protocols and Gateways",
+      "legacy": [
+        "25",
+        "26"
+      ],
+      "package": "trust_deployment"
+    },
+    {
+      "reader": 18,
+      "title": "Multi-Agent Orchestration and Bounded Loops",
+      "legacy": [
+        "27",
+        "28"
+      ],
+      "package": null
+    },
+    {
+      "reader": 19,
+      "title": "Code Execution, Coding Agents and Agent Runtimes",
+      "legacy": [
+        "29",
+        "30"
+      ],
+      "package": null
+    },
+    {
+      "reader": 20,
+      "title": "Permission and Identity Outside the Loop",
+      "legacy": [
+        "31",
+        "32"
+      ],
+      "package": null
+    },
+    {
+      "reader": 21,
+      "title": "Threat Modeling for Acting Agents",
+      "legacy": [
+        "33"
+      ],
+      "package": "supply_chain"
+    },
+    {
+      "reader": 22,
+      "title": "Evaluation and Observability",
+      "legacy": [
+        "34",
+        "35"
+      ],
+      "package": "evaluation_audit, evidence_audit"
+    },
+    {
+      "reader": 23,
+      "title": "Formal Verification, Simulation and System Correctness",
+      "legacy": [
+        "07",
+        "09",
+        "31"
+      ],
+      "package": "companion_guide"
+    },
+    {
+      "reader": 24,
+      "title": "Assurance, Reliability and Incident Management",
+      "legacy": [
+        "36",
+        "37"
+      ],
+      "package": null
+    },
+    {
+      "reader": 25,
+      "title": "Operational Economics and Release Control",
+      "legacy": [
+        "38",
+        "39"
+      ],
+      "package": null
+    },
+    {
+      "reader": 26,
+      "title": "Agent Platforms, Teams and Operating Models",
+      "legacy": [
+        "40",
+        "41"
+      ],
+      "package": null
+    },
+    {
+      "reader": 27,
+      "title": "Architecture Reviews and Decision Records",
+      "legacy": [
+        "42"
+      ],
+      "package": null
+    },
+    {
+      "reader": 28,
+      "title": "Customer-Facing Architectures and Go-Live",
+      "legacy": [
+        "43",
+        "44"
+      ],
+      "package": null
+    },
+    {
+      "reader": 29,
+      "title": "Internal and Back-Office Agent Architectures",
+      "legacy": [
+        "45"
+      ],
+      "package": null
+    },
+    {
+      "reader": 30,
+      "title": "What Changes Next and What Stays",
+      "legacy": [
+        "48"
+      ],
+      "package": null
+    }
+  ],
+  "formal_claims": {
+    "status": "edition claim, not reproduced by this checkout without TLC",
+    "configs": {
+      "A": "AtMostOnce violated; seven states in the counterexample",
+      "B": "NoPayOutsideGrant violated; six states in the counterexample",
+      "C": "No error in 217 distinct states; search depth 14",
+      "D": "Deadlock; seven states in the counterexample",
+      "E": "Resolved violated by an infinite behavior",
+      "F": "No error in 1,182 distinct states; search depth 20",
+      "Vacuity": "Invariant violated; payment is reachable"
+    }
+  },
+  "packages": [
+    "effect_recovery",
+    "load_scheduler",
+    "recovery_races",
+    "retrieval_lab",
+    "knowledge_lifecycle",
+    "planner_comparison",
+    "trust_deployment",
+    "supply_chain",
+    "evaluation_audit",
+    "evidence_audit",
+    "companion_guide"
+  ]
+}

@@ -1,0 +1,45 @@
+# Unexecuted teaching manifest. The recorded loopback suite does not start these containers.
+services:
+  control:
+    image: trust-deployment@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    user: "10001:10001"
+    read_only: true
+    cap_drop: ["ALL"]
+    networks: [controlnet]
+    mem_limit: 256m
+  supplier:
+    image: trust-deployment@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    user: "10002:10002"
+    read_only: true
+    cap_drop: ["ALL"]
+    networks: [suppliernet]
+    mem_limit: 256m
+  proposer:
+    image: trust-deployment@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    user: "10003:10003"
+    read_only: true
+    cap_drop: ["ALL"]
+    networks: [controlnet]
+  authorizer:
+    image: trust-deployment@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    user: "10004:10004"
+    read_only: true
+    cap_drop: ["ALL"]
+    networks: [controlnet]
+  executor:
+    image: trust-deployment@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    user: "10005:10005"
+    read_only: true
+    cap_drop: ["ALL"]
+    networks: [controlnet, suppliernet]
+  verifier:
+    image: trust-deployment@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    user: "10006:10006"
+    read_only: true
+    cap_drop: ["ALL"]
+    networks: [controlnet, suppliernet]
+networks:
+  controlnet:
+    internal: true
+  suppliernet:
+    internal: true

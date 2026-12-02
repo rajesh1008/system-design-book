@@ -1,0 +1,100 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 52 and seed -2409311942306064170 with 1 worker on 8 cores with 3557MB heap and 64MB offheap memory [pid: 781292] (Linux 6.12.113+ amd64, Eclipse Adoptium 21.0.13 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /workspace/book/system-design-definitive-mastery/companion/designlab_definitive/verification/tla/LakeshoreRefund.tla
+Parsing file /tmp/tlc-9641978917593283048/Naturals.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-9641978917593283048/FiniteSets.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-9641978917593283048/_TLCTrace.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-9641978917593283048/Sequences.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-9641978917593283048/TLC.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-9641978917593283048/TLCExt.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-9641978917593283048/Integers.tla (jar:file:/workspace/d3-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module LakeshoreRefund
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module LakeshoreRefund
+Starting... (2026-12-01 12:51:16)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 12:51:16.
+Error: Invariant NoPaymentWithoutApproval is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ msgs = 1
+/\ keySeen = FALSE
+/\ rejected = FALSE
+/\ badPay = FALSE
+/\ crashes = 0
+/\ wstate = (w1 :> "idle" @@ w2 :> "idle")
+/\ parts = 0
+/\ dup = 0
+/\ ledger = {}
+/\ partitioned = FALSE
+/\ approval = "pending"
+/\ payments = 0
+
+State 2: <Grant line 36, col 14 to line 37, col 121 of module LakeshoreRefund>
+/\ msgs = 1
+/\ keySeen = FALSE
+/\ rejected = FALSE
+/\ badPay = FALSE
+/\ crashes = 0
+/\ wstate = (w1 :> "idle" @@ w2 :> "idle")
+/\ parts = 0
+/\ dup = 0
+/\ ledger = {}
+/\ partitioned = FALSE
+/\ approval = "granted"
+/\ payments = 0
+
+State 3: <Claim(w1) line 52, col 3 to line 59, col 96 of module LakeshoreRefund>
+/\ msgs = 0
+/\ keySeen = FALSE
+/\ rejected = FALSE
+/\ badPay = FALSE
+/\ crashes = 0
+/\ wstate = (w1 :> "claimed" @@ w2 :> "idle")
+/\ parts = 0
+/\ dup = 0
+/\ ledger = {}
+/\ partitioned = FALSE
+/\ approval = "granted"
+/\ payments = 0
+
+State 4: <Expire line 40, col 14 to line 41, col 121 of module LakeshoreRefund>
+/\ msgs = 0
+/\ keySeen = FALSE
+/\ rejected = FALSE
+/\ badPay = FALSE
+/\ crashes = 0
+/\ wstate = (w1 :> "claimed" @@ w2 :> "idle")
+/\ parts = 0
+/\ dup = 0
+/\ ledger = {}
+/\ partitioned = FALSE
+/\ approval = "expired"
+/\ payments = 0
+
+State 5: <Call(w1,FALSE) line 66, col 3 to line 77, col 75 of module LakeshoreRefund>
+/\ msgs = 0
+/\ keySeen = TRUE
+/\ rejected = FALSE
+/\ badPay = TRUE
+/\ crashes = 0
+/\ wstate = (w1 :> "called" @@ w2 :> "idle")
+/\ parts = 0
+/\ dup = 0
+/\ ledger = {}
+/\ partitioned = FALSE
+/\ approval = "expired"
+/\ payments = 1
+
+103 states generated, 61 distinct states found, 32 states left on queue.
+The depth of the complete state graph search is 5.
+Finished in 00s at (2026-12-01 12:51:16)
+Trace exploration spec path: ./LakeshoreRefund_TTrace_1796129476.tla

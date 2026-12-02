@@ -2,3 +2,11 @@ __pycache__/
 .env
 *.pyc
 out/
+# Recorded TLC traces shipped with the Definitive Mastery labs.
+!designlab/designlab_definitive/verification/tla/out/
+!designlab/designlab_definitive/verification/tla/out/**
+companion/**/results/
+companion/companion_guide/stateful_receipt.json
+effect_demo.json
+effect_tests.json
+lifecycle_report.json

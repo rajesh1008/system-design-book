@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: tool-gateway, namespace: refunds, labels: {app: tool-gateway}}
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: tool-gateway}}
+  template:
+    metadata: {labels: {app: tool-gateway, tier: effect-path}}
+    spec:
+      serviceAccountName: tool-gateway
+      priorityClassName: effect-path
+      terminationGracePeriodSeconds: 45
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      topologySpreadConstraints:
+        - {maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: DoNotSchedule, labelSelector: {matchLabels: {app: tool-gateway}}}
+      containers:
+        - name: gateway
+          image: registry.example.internal/lakeshore/tool-gateway@sha256:4f1c0de2a9b8e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a3928170f5e4
+          ports: [{containerPort: 8443, name: https}]
+          env:
+            - {name: POLICY_BUNDLE, value: refund-policy-2026-11}
+            - {name: APPROVAL_TTL_SECONDS, value: "900"}
+          resources: {requests: {cpu: 500m, memory: 512Mi}, limits: {cpu: "2", memory: 1Gi}}
+          readinessProbe: {httpGet: {path: /ready, port: 8443, scheme: HTTPS}, periodSeconds: 5, failureThreshold: 2}
+          livenessProbe: {httpGet: {path: /live, port: 8443, scheme: HTTPS}, periodSeconds: 10, failureThreshold: 6}
+          lifecycle: {preStop: {exec: {command: ["/bin/drain", "--timeout=30s"]}}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: tool-gateway, namespace: refunds}
+spec:
+  selector: {app: tool-gateway}
+  ports: [{name: https, port: 443, targetPort: 8443}]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: tool-gateway, namespace: refunds}
+spec:
+  minAvailable: 2
+  selector: {matchLabels: {app: tool-gateway}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: tool-gateway, namespace: refunds}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: tool-gateway}
+  minReplicas: 3
+  maxReplicas: 12
+  metrics:
+    - type: Resource
+      resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+  behavior:
+    scaleDown: {stabilizationWindowSeconds: 300, policies: [{type: Pods, value: 1, periodSeconds: 60}]}
