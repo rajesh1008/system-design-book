@@ -16,8 +16,9 @@ Run every command from this directory. Python 3.11 or later. The packages import
 | [`interaction/`](interaction/) | 16 | Reviewer staffing with Erlang C, progressive delegation, an automation-bias review model with stated parameters, and ETA quantiles |
 | [`realtime/`](realtime/) | 16 | Voice activity detection and endpointing, voice latency budgets, accessibility-tree grounding, edge memory arithmetic, sensor hysteresis, and a safety shield |
 | [`assurance/`](assurance/) | 23 | Component versus system evaluation with harness ablations, structural tool-call scoring, differential and metamorphic tests, sequential and Bayesian tests, rare events, and Pareto selection |
-| [`casestudies/`](casestudies/) | 28, 29, 30 | Case studies 2, 7, 9, 10, 12, 13, 14 and 15: memory deletion and context selection, admission control at scale, SOC triage and injection, credit fairness and adverse-action letters, sovereign cost and supply chain, false discovery control, escrow and reputation, gated self-improvement |
+| [`casestudies/`](casestudies/) | 28, 29, 30 | All twenty case studies: coding-agent attempt budgets, research coverage and citation checking, voice latency and endpointing, browser verification and injection, CRM handoff and commitments, bounded SRE remediation, straight-through document decisions, SDLC gates and review staffing, governed fabric dependents and fan-out, permission-aware retrieval and freshness, multi-region failover effects, maker-checker reconciliation, memory deletion and context selection, admission control at scale, SOC triage and injection, credit fairness and adverse-action letters, sovereign cost and supply chain, false discovery control, escrow and reputation, gated self-improvement |
 | [`capstone/`](capstone/) | 30 | Capstone steps 5, 7, 14, 18, 19 and 20: validator-gated planning in the loop, leases with idempotency and fencing, the approval service, generated Kubernetes manifests, regional failover, and the improvement pipeline |
+| [`gaps/`](gaps/) | 7, 14, 15, 17, 20, 21, 22, 26, 27 | Tail latency, hedging and knapsack allocation; GraphRAG against iterative retrieval with entity resolution and shape checks; context budgets and memory consolidation; recorded-output replay and provider migration; process conformance and automation breakage; capabilities, least privilege, zero-trust reachability, memory poisoning, token exposure and FinOps guards; offline policy TTL and CRDT merge |
 | [`deploy/`](deploy/) | 26 | Admission checks on Kubernetes manifests, canary and SPRT arithmetic, multi-region arithmetic, and illustrative Terraform |
 
 ## Tests
@@ -36,8 +37,9 @@ python3 -m unittest -v realtime.test_realtime
 python3 -m unittest -v learning.test_learning
 python3 -m unittest -v multiagent.test_multiagent
 python3 -m unittest -v assurance.test_assurance
-python3 -m unittest -v casestudies.test_casestudies casestudies.test_casestudies2 casestudies.test_casestudies3 casestudies.test_casestudies4
+python3 -m unittest -v casestudies.test_casestudies casestudies.test_casestudies2 casestudies.test_casestudies3 casestudies.test_casestudies4 casestudies.test_casestudies5 casestudies.test_casestudies6 casestudies.test_casestudies7
 python3 -m unittest -v capstone.test_capstone
+python3 -m unittest -v gaps.test_gaps
 ```
 
 One process can load all four modules:
