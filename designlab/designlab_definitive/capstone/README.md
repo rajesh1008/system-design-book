@@ -21,7 +21,15 @@ export PYTHONPATH="$PWD"
 python3 -m unittest -v capstone.test_capstone
 python3 -m capstone.experiment
 python3 -c "from capstone.k8sgen import write; write('capstone/k8s/capstone.yaml')"
-kubeconform -strict -summary capstone/k8s/capstone.yaml    # optional
+kubeconform -strict -summary -ignore-missing-schemas capstone/k8s/capstone.yaml    # optional
 ```
+
+From the repository root the same check is:
+
+```bash
+kubeconform -strict -summary -ignore-missing-schemas designlab/designlab_definitive/capstone/k8s/capstone.yaml
+```
+
+Install [kubeconform](https://github.com/yannh/kubeconform) first (the release binary, or `go install github.com/yannh/kubeconform/cmd/kubeconform@latest`). `-ignore-missing-schemas` skips a kind when kubeconform has no OpenAPI schema for it. The unit tests do not call kubeconform.
 
 Output is deterministic (identical under different `PYTHONHASHSEED` values). `k8sgen` needs PyYAML.
